@@ -1,0 +1,943 @@
+/* ===== Змінні ===== */
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #14b8a6;
+    --primary-lighter: #5eead4;
+    --primary-bg: #f0fdfa;
+    --secondary: #0c4a6e;
+    --accent: #f59e0b;
+    --accent-light: #fbbf24;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --neutral-900: #0f172a;
+    --neutral-800: #1e293b;
+    --neutral-700: #334155;
+    --neutral-600: #475569;
+    --neutral-500: #64748b;
+    --neutral-400: #94a3b8;
+    --neutral-300: #cbd5e1;
+    --neutral-200: #e2e8f0;
+    --neutral-100: #f1f5f9;
+    --neutral-50: #f8fafc;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+    --shadow-xl: 0 24px 56px rgba(15, 23, 42, 0.16);
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --container: 1200px;
+}
+
+/* ===== Базові стилі ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--neutral-700);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--white);
+}
+
+/* ===== Шапка ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all var(--transition);
+    padding: 20px 0;
+}
+
+.header.scrolled {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    padding: 12px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--white);
+    transition: color var(--transition);
+}
+
+.header.scrolled .logo {
+    color: var(--primary);
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.nav {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    transition: color var(--transition);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-lighter);
+    transition: width var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--white);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.header.scrolled .nav-link {
+    color: var(--neutral-600);
+}
+
+.header.scrolled .nav-link:hover {
+    color: var(--primary);
+}
+
+.header.scrolled .nav-link::after {
+    background: var(--primary);
+}
+
+.header-btn {
+    padding: 10px 22px;
+    font-size: 14px;
+}
+
+/* ===== Герой-секція ===== */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 40%, #0c4a6e 100%);
+    padding: 120px 0 80px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(94, 234, 212, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-lighter);
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.hero-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 32px;
+    max-width: 520px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 48px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 6px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+
+.hero-card {
+    position: absolute;
+    bottom: 32px;
+    left: -24px;
+    background: var(--white);
+    padding: 18px 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-card-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--primary-bg);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.hero-card-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--neutral-900);
+}
+
+.hero-card-text {
+    display: block;
+    font-size: 13px;
+    color: var(--neutral-500);
+}
+
+/* ===== Заголовки секцій ===== */
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 56px;
+}
+
+.section-label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--primary);
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--neutral-900);
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+}
+
+.section-text {
+    font-size: 17px;
+    color: var(--neutral-500);
+    line-height: 1.7;
+}
+
+/* ===== Послуги ===== */
+.services {
+    padding: 100px 0;
+    background: var(--neutral-50);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 36px 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--neutral-200);
+    transition: all var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-lighter);
+}
+
+.service-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--primary-bg);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 24px;
+    transition: transform var(--transition);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.service-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin-bottom: 12px;
+}
+
+.service-text {
+    font-size: 15px;
+    color: var(--neutral-500);
+    line-height: 1.65;
+}
+
+/* ===== Про нас ===== */
+.about {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.about-content .section-label {
+    margin-bottom: 14px;
+}
+
+.about-content .section-title {
+    margin-bottom: 20px;
+}
+
+.about-text {
+    font-size: 16px;
+    color: var(--neutral-600);
+    line-height: 1.75;
+    margin-bottom: 28px;
+}
+
+.about-list {
+    list-style: none;
+    margin-bottom: 36px;
+}
+
+.about-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 16px;
+    color: var(--neutral-700);
+    font-weight: 500;
+}
+
+.check {
+    width: 24px;
+    height: 24px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* ===== Лікарі ===== */
+.doctors {
+    padding: 100px 0;
+    background: var(--neutral-50);
+}
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.doctor-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+    transition: all var(--transition);
+    text-align: center;
+}
+
+.doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.doctor-photo {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.doctor-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.doctor-card:hover .doctor-photo img {
+    transform: scale(1.05);
+}
+
+.doctor-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin-top: 20px;
+    padding: 0 16px;
+}
+
+.doctor-role {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 6px;
+    padding: 0 16px;
+}
+
+.doctor-exp {
+    display: block;
+    font-size: 13px;
+    color: var(--neutral-400);
+    margin-top: 8px;
+    padding: 0 16px 24px;
+}
+
+/* ===== Відгуки ===== */
+.reviews {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.review-card {
+    background: var(--primary-bg);
+    padding: 36px 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--primary-lighter);
+    transition: transform var(--transition);
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+}
+
+.stars {
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.review-text {
+    font-size: 16px;
+    color: var(--neutral-700);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.review-author {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--neutral-900);
+}
+
+/* ===== Запис на прийом ===== */
+.appointment {
+    padding: 100px 0;
+    background: var(--neutral-50);
+}
+
+.appointment-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.appointment-info {
+    padding: 56px 48px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+}
+
+.appointment-info .section-label {
+    color: var(--primary-lighter);
+}
+
+.appointment-info .section-title {
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.appointment-text {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.appointment-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contact-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.contact-label {
+    display: block;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 2px;
+}
+
+.contact-item a,
+.contact-item span:last-child {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.contact-item a:hover {
+    color: var(--primary-lighter);
+}
+
+.appointment-form {
+    padding: 56px 48px;
+}
+
+.form-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--neutral-700);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--neutral-900);
+    background: var(--neutral-50);
+    border: 2px solid var(--neutral-200);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-submit {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.form-note {
+    font-size: 13px;
+    color: var(--neutral-400);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.5;
+}
+
+/* ===== Підвал ===== */
+.footer {
+    background: var(--neutral-900);
+    color: var(--neutral-400);
+    padding: 64px 0 0;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 48px;
+}
+
+.footer-brand .logo {
+    color: var(--white);
+    margin-bottom: 16px;
+}
+
+.footer-text {
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 300px;
+}
+
+.footer-heading {
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-col a,
+.footer-col span {
+    color: var(--neutral-400);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color var(--transition);
+}
+
+.footer-col a:hover {
+    color: var(--primary-lighter);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 24px 0;
+    text-align: center;
+}
+
+.footer-bottom span {
+    font-size: 14px;
+    color: var(--neutral-500);
+}
+
+/* ===== Адаптивність ===== */
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: 44px;
+    }
+    .section-title {
+        font-size: 36px;
+    }
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .doctors-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+    }
+    .header-btn {
+        display: none;
+    }
+    .hero {
+        padding: 110px 0 60px;
+        min-height: auto;
+    }
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .hero-title {
+        font-size: 36px;
+    }
+    .hero-text {
+        font-size: 16px;
+    }
+    .hero-stats {
+        gap: 32px;
+        flex-wrap: wrap;
+    }
+    .stat-number {
+        font-size: 28px;
+    }
+    .hero-img {
+        height: 360px;
+    }
+    .hero-card {
+        left: 16px;
+        bottom: 16px;
+        padding: 14px 18px;
+    }
+    .section-title {
+        font-size: 30px;
+    }
+    .services {
+        padding: 64px 0;
+    }
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    .about {
+        padding: 64px 0;
+    }
+    .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .about-image img {
+        height: 320px;
+    }
+    .doctors {
+        padding: 64px 0;
+    }
+    .doctors-grid {
+        grid-template-columns: 1fr;
+    }
+    .doctor-photo {
+        height: 300px;
+    }
+    .reviews {
+        padding: 64px 0;
+    }
+    .appointment {
+        padding: 64px 0;
+    }
+    .appointment-card {
+        grid-template-columns: 1fr;
+    }
+    .appointment-info,
+    .appointment-form {
+        padding: 40px 28px;
+    }
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    .hero-title {
+        font-size: 30px;
+    }
+    .hero-actions {
+        flex-direction: column;
+    }
+    .hero-actions .btn {
+        width: 100%;
+    }
+    .hero-stats {
+        gap: 24px;
+    }
+    .stat-number {
+        font-size: 24px;
+    }
+    .section-title {
+        font-size: 26px;
+    }
+    .service-card {
+        padding: 28px 24px;
+    }
+}
